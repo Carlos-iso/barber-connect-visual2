@@ -22,6 +22,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { useNavigate } from "react-router-dom";
 
 interface RecursosAcessibilidade {
   libras: boolean;
@@ -100,6 +101,7 @@ const opcoesAcessibilidade: {
 ];
 
 export function PerfilBarbeariaPage() {
+  const navigate = useNavigate();
   const [perfil, setPerfil] = useState(perfilInicial);
   const [editando, setEditando] = useState(false);
   const [rascunho, setRascunho] = useState(perfilInicial);
@@ -463,7 +465,24 @@ export function PerfilBarbeariaPage() {
         <div className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
           <CalendarDays className="mb-2 h-5 w-5 text-primary" />
           <strong className="block text-foreground">
-            Próxima etapa: agendamento
+            <Card>
+  <CardContent className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center">
+    <div className="flex items-start gap-3">
+      <CalendarDays className="mt-1 h-6 w-6 text-primary" />
+      <div>
+        <h3 className="font-bold">Agende seu atendimento</h3>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Escolha um serviço, uma data e um horário para sua visita.
+        </p>
+      </div>
+    </div>
+
+    <Button onClick={() => navigate("/agendamento")}>
+      <CalendarDays className="mr-2 h-4 w-4" />
+      Agendar horário
+    </Button>
+  </CardContent>
+</Card>
           </strong>
           A funcionalidade de agendamento será desenvolvida na próxima etapa.
         </div>
