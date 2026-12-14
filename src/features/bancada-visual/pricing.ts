@@ -14,7 +14,7 @@ export interface OpcaoMeta<T extends string> {
 }
 
 /**
- * Preços/alturas do topo, pente e pezinho: copiados do exemplo de Alamo
+ * Preços/tempos, pente e pezinho: copiados do exemplo de Alamo
  * (CalculadoraCorteService). Barba e sobrancelha: veja os avisos de valores
  * ESTIMADOS nas tabelas abaixo. Edite aqui para ajustar a tabela.
  */
