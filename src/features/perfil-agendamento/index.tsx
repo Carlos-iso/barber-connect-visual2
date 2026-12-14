@@ -1,0 +1,2 @@
+
+export { PerfilBarbeariaPage } from "./PerfilBarbeariaPage";
