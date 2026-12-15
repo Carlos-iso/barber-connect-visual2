@@ -1,5 +1,5 @@
 import type { Assinatura, SubscriptionTier } from './assinatura';
-import type { Agendamento, NovoAgendamento } from './agendamento';
+import type { Agendamento, NovoAgendamento, PedidoReserva } from './agendamento';
 import type { Estabelecimento, EstabelecimentoProximo, FiltrosBusca, TipoEstabelecimento } from './barbearia';
 
 /**
@@ -22,6 +22,13 @@ export interface IAgendamentoRepository {
   listarDaBarbearia(barbeariaId: string, data: string): Promise<Agendamento[]>;
   agendar(novo: NovoAgendamento): Promise<Agendamento>;
   cancelar(id: string): Promise<void>;
+}
+
+/** Reserva pelo cliente, sem login: só enxerga horários ocupados, nunca nomes. */
+export interface IReservaRepository {
+  horariosOcupados(barbeariaId: string, data: string): Promise<string[]>;
+  /** Lança `HorarioOcupadoError` se o horário já foi reservado. */
+  reservar(pedido: PedidoReserva): Promise<Agendamento>;
 }
 
 export interface IAssinaturaRepository {

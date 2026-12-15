@@ -23,6 +23,14 @@ export interface ServicoBarbearia {
  */
 export type TipoEstabelecimento = 'barbearia' | 'profissional';
 
+export interface RecursosAcessibilidade {
+  libras?: boolean;
+  cadeiraRodas?: boolean;
+  comunicacaoEscrita?: boolean;
+  ambienteTranquilo?: boolean;
+  atendimentoNeurodivergentes?: boolean;
+}
+
 /** Barbearia (estabelecimento). Plano, WhatsApp, Libras e Bancada Visual pertencem a ela. */
 export interface Barbearia {
   tipo: 'barbearia';
@@ -42,6 +50,7 @@ export interface Barbearia {
   avaliacao?: number;
   bio?: string;
   servicos: ServicoBarbearia[];
+  recursosAcessibilidade?: RecursosAcessibilidade;
 }
 
 /** Profissional autônomo. Não tem plano nem WhatsApp: esses dados são da barbearia. */

@@ -1,0 +1,19 @@
+{
+  "barbearias": [
+    { "nome": "Barbearia Mãos que Falam", "lat": -5.1902, "lng": -37.3425, "libras": true, "menuVisual": true, "plano": "pro", "whatsapp": "5500000000000", "endereco": "Rua das Acácias, 120", "bairro": "Centro", "horario": "Seg a Sáb, 08h às 18h", "avaliacao": 4.9, "bio": "Equipe fluente em Libras e Bancada Visual em todas as cadeiras.", "recursos": { "libras": true, "cadeiraRodas": true, "comunicacaoEscrita": true, "ambienteTranquilo": true, "atendimentoNeurodivergentes": true } },
+    { "nome": "Studio Visual Betânia", "lat": -5.1712, "lng": -37.3531, "libras": false, "menuVisual": true, "plano": "pro", "whatsapp": "5500000000000", "endereco": "Av. do Sol, 890", "bairro": "Nova Betânia", "horario": "Ter a Sáb, 09h às 20h", "avaliacao": 4.8, "bio": "Escolha o corte pela tela, sem precisar explicar em voz alta.", "recursos": { "comunicacaoEscrita": true, "ambienteTranquilo": true } },
+    { "nome": "Barbearia do Mercado", "lat": -5.1841, "lng": -37.3502, "libras": true, "menuVisual": false, "plano": "free", "whatsapp": "5500000000000", "endereco": "Praça do Mercado, 45", "bairro": "Centro", "horario": "Seg a Sáb, 08h às 18h", "avaliacao": 4.6, "bio": "Barbearia tradicional com atendimento em Libras.", "recursos": { "libras": true, "cadeiraRodas": true } },
+    { "nome": "Barbearia Abolição", "lat": -5.1660, "lng": -37.3659, "libras": false, "menuVisual": false, "plano": "free", "whatsapp": "5500000000000", "endereco": "Rua das Palmeiras, 215", "bairro": "Abolição", "horario": "Seg a Sáb, 08h30 às 18h30", "avaliacao": 4.5, "bio": "Corte e barba com hora marcada.", "recursos": {} },
+    { "nome": "Navalha Alto de São Manoel", "lat": -5.2043, "lng": -37.3208, "libras": true, "menuVisual": false, "plano": "free", "whatsapp": "5500000000000", "endereco": "Av. Leste, 1500", "bairro": "Alto de São Manoel", "horario": "Seg a Sex, 09h às 19h", "avaliacao": 4.4, "bio": "Atendimento em Libras às terças e quintas.", "recursos": { "libras": true } }
+  ],
+  "profissionais": [
+    { "nome": "Rafael Lima", "lat": -5.1880, "lng": -37.3472, "surdo": true },
+    { "nome": "Diego Souza", "lat": -5.1975, "lng": -37.3360, "surdo": true },
+    { "nome": "Marcos Alves", "lat": -5.1788, "lng": -37.3398, "surdo": false }
+  ],
+  "servicos": [
+    { "nome": "Corte masculino", "preco": 35, "duracaoMin": 40 },
+    { "nome": "Barba", "preco": 20, "duracaoMin": 30 },
+    { "nome": "Cabelo + barba", "preco": 50, "duracaoMin": 60 }
+  ]
+}
