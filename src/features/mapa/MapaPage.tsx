@@ -103,9 +103,8 @@ export default function MapaPage() {
             })}
           </MapContainer>
         )}
+        {origem && <Legenda />}
       </main>
-
-      <Legenda />
     </div>
   );
 }
