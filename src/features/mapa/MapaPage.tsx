@@ -57,7 +57,14 @@ export default function MapaPage() {
             Obtendo sua localização...
           </p>
         ) : (
-          <MapContainer center={[origem.lat, origem.lng]} zoom={13} className="h-full w-full">
+          // `center` só vale na montagem. A `key` recria o mapa quando a origem muda, por exemplo
+          // se a permissão for aceita depois do prazo e o mapa já estiver no centro de Mossoró.
+          <MapContainer
+            key={`${origem.lat},${origem.lng}`}
+            center={[origem.lat, origem.lng]}
+            zoom={13}
+            className="h-full w-full"
+          >
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
