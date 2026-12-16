@@ -16,6 +16,7 @@ import NotFound from "./pages/NotFound";
 import { BancadaVisualPage } from "@/features/bancada-visual";
 import { PerfilBarbeariaPage } from "@/features/perfil-agendamento";
 import { AgendamentoPage } from "@/features/perfil-agendamento";
+import { MapaPage } from "@/features/mapa";
 
 const queryClient = new QueryClient();
 
@@ -38,6 +39,7 @@ const App = () => (
               <Route path="/perfil-barbearia" element={<PerfilBarbeariaPage />} />
               <Route path="/agendamento" element={<AgendamentoPage />} />
               <Route path="/atendimento-visual" element={<BancadaVisualPage />} />
+              <Route path="/mapa" element={<MapaPage />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
