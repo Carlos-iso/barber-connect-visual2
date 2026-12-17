@@ -75,7 +75,10 @@ export default function MapaPage() {
             Obtendo sua localização...
           </p>
         ) : (
+          // `center` só vale na montagem. A `key` recria o mapa quando a origem muda, por exemplo
+          // se a permissão for aceita depois do prazo e o mapa já estiver no centro de Mossoró.
           <MapContainer
+            key={`${origem.lat},${origem.lng}`}
             center={[origem.lat, origem.lng]}
             zoom={ZOOM_POR_RAIO[filtros.raioKm]}
             className="h-full w-full"

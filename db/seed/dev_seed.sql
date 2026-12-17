@@ -4,3 +4,10 @@ insert into barbearias (nome, location, libras_support, visual_menu_active, subs
 
 insert into profissionais (nome, location, is_deaf_professional) values
   ('Profissional Teste', st_setsrid(st_makepoint(-37.3450, -5.1890), 4326)::geography, true);
+
+
+insert into assinaturas (barbearia_id, tier, inicio_em)
+select id, 'pro', now() from barbearias where nome = 'Barbearia Centro (teste)';
+
+insert into assinaturas (barbearia_id, tier)
+select id, 'free' from barbearias where nome = 'Barbearia Bairro (teste)';
