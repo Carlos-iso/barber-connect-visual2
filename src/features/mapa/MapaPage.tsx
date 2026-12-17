@@ -4,20 +4,15 @@ import { ArrowLeft, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import { CircleMarker, MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import { barbeariaRepository } from "@/infra";
+import { AvisoLocalizacao } from "./AvisoLocalizacao";
 import { Legenda } from "./Legenda";
 import { ESTILOS_PIN, ehPro, iconeDoPin, tipoDoPin } from "./pins";
-import { useLocalizacao, type MotivoFallback } from "./useLocalizacao";
+import { useLocalizacao } from "./useLocalizacao";
 
 const RAIO_KM = 20;
 
-const AVISOS: Record<MotivoFallback, string> = {
-  negada: "Localização não permitida. Mostrando o centro de Mossoró.",
-  indisponivel: "Não foi possível obter sua localização. Mostrando o centro de Mossoró.",
-  "sem-suporte": "Seu navegador não oferece localização. Mostrando o centro de Mossoró.",
-};
-
 export default function MapaPage() {
-  const localizacao = useLocalizacao();
+  const { estado: localizacao, solicitar } = useLocalizacao();
   const origem = localizacao.status === "carregando" ? undefined : localizacao.coords;
 
   const busca = useQuery({
@@ -44,9 +39,7 @@ export default function MapaPage() {
       </header>
 
       <div role="status" className="empty:hidden">
-        {localizacao.status === "fallback" && (
-          <p className="bg-amber-100 px-4 py-2 text-sm text-amber-950">{AVISOS[localizacao.motivo]}</p>
-        )}
+        <AvisoLocalizacao estado={localizacao} onTentar={solicitar} />
         {aviso && <p className="bg-slate-100 px-4 py-2 text-sm text-slate-900">{aviso}</p>}
       </div>
 
